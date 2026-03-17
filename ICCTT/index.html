@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <style>
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f0f2f5; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; }
+        
+        .card { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            width: 320px; 
+            text-align: center; 
+        }
+        h2 { 
+            color: #333; 
+            margin-bottom: 20px; 
+            font-size: 22px; }
+        
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 10px 0; 
+            border: 1px solid #ddd; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+            outline: none; 
+            transition: 0.3s; 
+        }
+        input:focus { 
+            border-color: #1a4d80; 
+            box-shadow: 0 0 5px rgba(26, 77, 128, 0.2); 
+        }
+
+        button { 
+            width: 100%; 
+            padding: 12px; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: 0.2s; }
+        .reg-btn { 
+            background-color: #ff85a2; 
+            color: white; }
+        .reg-btn:hover { 
+            background-color: #ff6384; }
+        .log-btn { 
+            background-color: #1a4d80; 
+            color: white; 
+            margin-top: 10px; }
+        .log-btn:hover { 
+            background-color: #133a61; }
+
+        #msg { 
+            margin-top: 15px; 
+            font-weight: 600; 
+            min-height: 20px; 
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div id="reg-section">
+        <h2>Create Account 🌸</h2>
+        <input type="text" id="my_saved_email" placeholder="Create an email">
+        <input type="password" id="my_saved_pass" placeholder="Create a password">
+        <button class="reg-btn" onclick="saveData()">Save & Continue</button>
+    </div>
+
+    <div id="log-section" class="hidden">
+        <h2>Welcome Back!</h2>
+        <input type="text" id="email_check" placeholder="Enter Email">
+        <input type="password" id="pass_check" placeholder="Enter Password">
+        <button class="log-btn" onclick="checkLogic()">Log In</button>
+        <p id="msg"></p>
+    </div>
+</div>
+
+<script>
+    var savedEmail = "";
+    var savedPass = "";
+
+    function saveData() {
+        savedEmail = document.getElementById("my_saved_email").value;
+        savedPass = document.getElementById("my_saved_pass").value;
+
+        if (savedEmail == "" || savedPass == "") {
+            alert("Please fill in both boxes!");
+        } else {
+            document.getElementById("reg-section").classList.add("hidden");
+            document.getElementById("log-section").classList.remove("hidden");
+        }
+    }
+
+    function checkLogic() {
+        var email_check = document.getElementById("email_check").value;
+        var pass_check = document.getElementById("pass_check").value;
+        var display = document.getElementById("msg");
+
+        if (email_check == savedEmail && pass_check == savedPass) {
+            display.innerHTML = "Welcome! You logged in.";
+            display.style.color = "#2ecc71";
+        } else {
+            display.innerHTML = "Wrong! Try again.";
+            display.style.color = "#e74c3c";
+        }
+    }
+</script>
+
+</body>
+</html>
